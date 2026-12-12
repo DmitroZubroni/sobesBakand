@@ -1,0 +1,354 @@
+@import "tailwindcss";
+
+/*
+  Оформление: стиль «Технический» + палитра «Электрик» из каталога методички (правило О1).
+  Значения скопированы блоком из конструктора без ручных правок (О6), контраст всех пар проверен
+  каталогом. Основная тема палитры — тёмная; светлая включается системной настройкой или
+  переключателем в шапке (атрибут data-theme на <html>).
+*/
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0e0f17;
+  --surface: #171721;
+  --surface-2: #21222c;
+  --border: #31323c;
+  --field-border: #6b6c78;
+  --text: #e6e7f0;
+  --text-muted: #90919c;
+  --primary: #ad8dff;
+  --primary-hover: #bda7ff;
+  --primary-soft: #31254d;
+  --on-primary: #0e0f17;
+  --accent: #2cc5e3;
+  --on-accent: #0e0f17;
+  --accent-text: #29b7d3;
+  --accent-soft: #00343f;
+  --inverse: #312451;
+  --on-inverse: #f1f1f7;
+  --inverse-muted: #a6a0bc;
+  --danger: #f27d72;
+  --danger-soft: #41211e;
+  --success: #52be76;
+  --success-soft: #16321f;
+  --warning: #e48d34;
+  --warning-soft: #3d250f;
+  --data-1: #a787f6;
+  --data-2: #00b1ce;
+  --data-3: #e96fa3;
+  --data-4: #8394ff;
+  --data-5: #e87f25;
+  --data-6: #d974c5;
+  --hero: linear-gradient(135deg, #31254d, #171721);
+  --grid-line: rgb(255 255 255 / 0.04);
+}
+
+/* Слой стиля: форма, глубина, движение, начертание заголовков — одинаковые в обеих темах */
+:root {
+  --s-radius-control: 4px;
+  --s-radius-card: 6px;
+  --s-radius-pill: 4px;
+  --s-duration: 120ms;
+  --s-ease: cubic-bezier(0.2, 0, 0, 1);
+  --s-heading-weight: 600;
+  --s-heading-tracking: -0.01em;
+  --s-icon-stroke: 1.5;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #f5f6ff;
+    --surface: #fefeff;
+    --surface-2: #ebedf8;
+    --border: #dcdde8;
+    --field-border: #848591;
+    --text: #1d1e2a;
+    --text-muted: #666874;
+    --primary: #7e4ed7;
+    --primary-hover: #6a37bf;
+    --primary-soft: #efebff;
+    --on-primary: #ffffff;
+    --accent: #00b8d6;
+    --on-accent: #10101b;
+    --accent-text: #007c91;
+    --accent-soft: #d2f6ff;
+    --inverse: #261547;
+    --on-inverse: #f5f4fb;
+    --inverse-muted: #a09ab5;
+    --danger: #c13c36;
+    --danger-soft: #ffebe8;
+    --success: #007e3e;
+    --success-soft: #e0f7e5;
+    --warning: #a15b00;
+    --warning-soft: #ffecdd;
+    --data-1: #8f6edb;
+    --data-2: #0096af;
+    --data-3: #cd568b;
+    --data-4: #6c7ae5;
+    --data-5: #ca6800;
+    --data-6: #be5bac;
+    --hero: linear-gradient(135deg, #efebff, #ebedf8);
+    --grid-line: rgb(29 30 42 / 0.05);
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f5f6ff;
+  --surface: #fefeff;
+  --surface-2: #ebedf8;
+  --border: #dcdde8;
+  --field-border: #848591;
+  --text: #1d1e2a;
+  --text-muted: #666874;
+  --primary: #7e4ed7;
+  --primary-hover: #6a37bf;
+  --primary-soft: #efebff;
+  --on-primary: #ffffff;
+  --accent: #00b8d6;
+  --on-accent: #10101b;
+  --accent-text: #007c91;
+  --accent-soft: #d2f6ff;
+  --inverse: #261547;
+  --on-inverse: #f5f4fb;
+  --inverse-muted: #a09ab5;
+  --danger: #c13c36;
+  --danger-soft: #ffebe8;
+  --success: #007e3e;
+  --success-soft: #e0f7e5;
+  --warning: #a15b00;
+  --warning-soft: #ffecdd;
+  --data-1: #8f6edb;
+  --data-2: #0096af;
+  --data-3: #cd568b;
+  --data-4: #6c7ae5;
+  --data-5: #ca6800;
+  --data-6: #be5bac;
+  --hero: linear-gradient(135deg, #efebff, #ebedf8);
+  --grid-line: rgb(29 30 42 / 0.05);
+}
+
+/* Цвета — только токенами (Ц7): классы bg-surface, text-muted, border-border и т. д. */
+@theme inline {
+  --font-sans: var(--f-geologica), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--f-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-muted: var(--text-muted);
+  --color-border: var(--border);
+  --color-field: var(--field-border);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-soft: var(--primary-soft);
+  --color-on-primary: var(--on-primary);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-text: var(--accent-text);
+  --color-accent-soft: var(--accent-soft);
+  --color-inverse: var(--inverse);
+  --color-on-inverse: var(--on-inverse);
+  --color-inverse-muted: var(--inverse-muted);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --radius-lg: var(--s-radius-control);
+  --radius-xl: var(--s-radius-card);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-bg font-sans text-base leading-normal text-text antialiased;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-weight: var(--s-heading-weight);
+    letter-spacing: var(--s-heading-tracking);
+    overflow-wrap: break-word;
+  }
+  /* Т10: длинные слова не вылезают за экран 320 px; переносы по словарю при lang="ru" */
+  :where(p, li, dd, td, th, blockquote) {
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+  /* Д2: фокус всегда виден */
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+  button {
+    cursor: pointer;
+  }
+  /* Д8: системная настройка «Уменьшить движение» */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Фон-сетка — слой «Фон» технического стиля; только на первом экране главной */
+  .grid-bg {
+    background-image:
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+
+  /* Текст ответа. Размеры — из шкалы 12…72 (Т2), отступы — из шкалы 4…128 (С1), строка ≤ 75 знаков (Т6) */
+  .doc {
+    @apply text-base leading-normal lg:text-lg;
+  }
+  .doc > * {
+    max-width: 72ch;
+  }
+  .doc > figure,
+  .doc > .table-wrap {
+    max-width: 100%;
+  }
+  .doc > * + * {
+    @apply mt-4;
+  }
+  .doc > :first-child {
+    @apply mt-0;
+  }
+  .doc h2 {
+    @apply mt-12 text-2xl leading-snug;
+  }
+  .doc h3 {
+    @apply mt-8 text-xl leading-snug;
+  }
+  .doc h2 + *,
+  .doc h3 + * {
+    @apply mt-3;
+  }
+  .doc a {
+    @apply text-primary underline underline-offset-2 hover:text-primary-hover;
+  }
+  .doc strong {
+    @apply font-semibold;
+  }
+  .doc ul,
+  .doc ol {
+    @apply pl-6;
+  }
+  .doc ul {
+    @apply list-disc;
+  }
+  .doc ol {
+    @apply list-decimal;
+  }
+  .doc li::marker {
+    color: var(--text-muted);
+  }
+  .doc li + li,
+  .doc li > ul,
+  .doc li > ol {
+    @apply mt-2;
+  }
+  .doc blockquote {
+    @apply rounded-r-lg border-l-4 border-primary bg-primary-soft py-3 pr-4 pl-4;
+  }
+  .doc hr {
+    @apply my-12 border-border;
+  }
+  .doc :not(pre) > code {
+    @apply rounded bg-surface-2 px-1.5 py-0.5 font-mono text-[0.875em];
+  }
+
+  /* Таблицы: прокрутка вбок только внутри таблицы (Л3), цифры табличные */
+  .doc .table-wrap {
+    @apply overflow-x-auto rounded-xl border border-border;
+  }
+  .doc table {
+    @apply w-full border-collapse text-base;
+    font-variant-numeric: tabular-nums;
+  }
+  .doc th,
+  .doc td {
+    @apply border-b border-border px-4 py-3 text-left align-top;
+  }
+  .doc tr:last-child td {
+    @apply border-b-0;
+  }
+  .doc th {
+    @apply bg-surface-2 text-sm font-semibold text-muted;
+  }
+  .doc td + td,
+  .doc th + th {
+    @apply border-l;
+  }
+
+  /* Блок кода: шапка с именем файла, кнопка «Скопировать» добавляется в браузере */
+  .doc figure.code {
+    @apply overflow-hidden rounded-xl border border-border bg-surface;
+  }
+  .doc figure.code + figure.code {
+    @apply mt-4;
+  }
+  .doc figcaption {
+    @apply flex min-h-11 items-center gap-3 border-b border-border bg-surface-2 pr-2 pl-4 font-mono text-sm;
+  }
+  .doc .code-name {
+    @apply font-medium text-text;
+  }
+  .doc .code-lang {
+    @apply text-muted;
+  }
+  .doc pre {
+    @apply overflow-x-auto p-4 font-mono text-sm leading-relaxed;
+    tab-size: 4;
+  }
+
+  /* Подсветка кода — цветами палитры, контраст ≥ 4,5 : 1 к фону блока в обеих темах (Ц4) */
+  .hljs-comment,
+  .hljs-quote {
+    color: var(--text-muted);
+    font-style: italic;
+  }
+  .hljs-keyword,
+  .hljs-selector-tag,
+  .hljs-literal,
+  .hljs-built_in {
+    color: var(--primary);
+  }
+  .hljs-string,
+  .hljs-regexp,
+  .hljs-attr,
+  .hljs-template-variable {
+    color: var(--success);
+  }
+  .hljs-number,
+  .hljs-symbol {
+    color: var(--warning);
+  }
+  .hljs-type,
+  .hljs-title.class_,
+  .hljs-class .hljs-title {
+    color: var(--accent-text);
+  }
+  .hljs-title.function_,
+  .hljs-section {
+    @apply font-semibold;
+  }
+  .hljs-meta,
+  .hljs-meta .hljs-keyword {
+    color: var(--danger);
+  }
+}

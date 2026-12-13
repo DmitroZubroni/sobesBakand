@@ -28,8 +28,9 @@ export default async function SectionPage({ params }: Props) {
         <span aria-hidden className="grid size-14 shrink-0 place-items-center rounded-lg" style={{ color, background: `color-mix(in oklab, ${color} 16%, transparent)` }}>
           <Icon name={s.icon} className="size-8" />
         </span>
-        <div>
-          <h1 className="text-3xl leading-tight lg:text-4xl">{s.title}</h1>
+        {/* min-w-0: иначе flex-элемент не уже самого длинного слова («распределённые») и на 320 px вылезает за экран */}
+        <div className="min-w-0">
+          <h1 className="text-3xl leading-tight break-words hyphens-auto lg:text-4xl">{s.title}</h1>
           {s.description && <p className="mt-2 max-w-[60ch] text-lg text-muted">{s.description}</p>}
         </div>
       </header>

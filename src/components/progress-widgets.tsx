@@ -49,7 +49,7 @@ export function Overview({ order }: { order: { id: string; url: string; title: s
             <Icon name="play" className="size-5" />
             {learned || repeat ? "Продолжить" : "Начать"}
           </Link>
-          <p className="mt-3 line-clamp-2 text-sm text-muted">Следующий: {next.title}</p>
+          <p className="mt-3 line-clamp-2 text-base text-muted">Следующий: {next.title}</p>
         </div>
       ) : (
         total > 0 && (

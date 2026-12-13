@@ -29,10 +29,12 @@ sobes/
 │       ├── typograph.ts               Типографика заголовков: неразрывные пробелы, тире, «ёлочки»
 │       └── plural.ts                  Склонение по числу: «1 вопрос», «3 вопроса», «5 вопросов»
 ├── docs/                              Документация (этот файл — docs/web/STRUCTURE.md)
-├── CLAUDE.md                          Инструкция для ИИ-агента
+├── .claude/CLAUDE.md                  Инструкция для ИИ-агента (вне корня, чтобы корень был только про сборку)
 ├── AGENTS.md                          Правила Next.js для агента — создаёт и обновляет сам next dev, не удалять
 ├── .gitmodules                        Адрес подмодуля materials
-├── next.config.ts · tsconfig.json · postcss.config.mjs
+├── next.config.ts · tsconfig.json · postcss.config.mjs   tsconfig кладёт кэш сборки типов в .next/cache, а не в корень
+├── next-env.d.ts                      Создаёт Next.js, в git не попадает
+├── README.md                          Короткое описание и ссылки на документацию
 ├── .npmrc                             ignore-scripts, min-release-age — защита цепочки поставок
 └── package.json
 ```

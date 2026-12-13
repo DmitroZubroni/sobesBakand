@@ -30,6 +30,9 @@ export type Question = {
 
 export type Subsection = { slug: string; url: string; title: string; description?: string; questions: Question[] };
 
+/** Обзор раздела — связный текст из GUIDE.md в папке раздела. */
+export type Guide = { url: string; title: string; description?: string; body: string; minutes: number };
+
 export type Section = {
   slug: string;
   url: string;
@@ -37,8 +40,28 @@ export type Section = {
   icon: string;
   color: number;
   description?: string;
+  guide?: Guide;
   subsections: Subsection[];
 };
+
+// Адрес обзора — /<раздел>/guide; подраздел с именем guide страница обзора бы перекрыла
+export const GUIDE_SLUG = "guide";
+const GUIDE_FILE = "GUIDE.md";
+
+function readGuide(secPath: string, secUrl: string): Guide | undefined {
+  const file = path.join(secPath, GUIDE_FILE);
+  if (!fs.existsSync(file)) return undefined;
+  const { data, body } = parseFrontmatter(fs.readFileSync(file, "utf8"));
+  // Время чтения по словам без кода: блоки кода пролистывают, а не читают
+  const words = body.replace(/```[\s\S]*?```/g, " ").split(/\s+/).filter(Boolean).length;
+  return {
+    url: `${secUrl}/${GUIDE_SLUG}`,
+    title: typograph(typeof data.title === "string" ? data.title : "Обзор раздела"),
+    description: typeof data.description === "string" ? typograph(data.description) : undefined,
+    body: body.trim(),
+    minutes: Math.max(1, Math.round(words / 180)),
+  };
+}
 
 const ROOT = path.join(process.cwd(), "materials");
 
@@ -128,6 +151,7 @@ function load(): Section[] {
         icon: meta.icon ?? "folder",
         color: meta.color ?? (i % 6) + 1,
         description: meta.description && typograph(meta.description),
+        guide: readGuide(secPath, `/${slug}`),
         subsections: sorted(secPath)
           .filter(isContentDir)
           .map((subDir) => {

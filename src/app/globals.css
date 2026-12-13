@@ -230,6 +230,8 @@
   }
   .doc h2 {
     @apply mt-12 text-2xl leading-snug;
+    /* Шапка сайта липкая (64 px): заголовок по якорю не должен уходить под неё */
+    scroll-margin-top: 5rem;
   }
   .doc h3 {
     @apply mt-8 text-xl leading-snug;

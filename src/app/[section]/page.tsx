@@ -5,6 +5,7 @@ import { Icon, sectionColor } from "@/components/icons";
 import { CardProgress } from "@/components/progress-widgets";
 import { Breadcrumbs, EmptyState } from "@/components/ui";
 import { findSection, getSections } from "@/lib/materials";
+import { plural } from "@/lib/plural";
 
 type Props = { params: Promise<{ section: string }> };
 
@@ -32,6 +33,22 @@ export default async function SectionPage({ params }: Props) {
           {s.description && <p className="mt-2 max-w-[60ch] text-lg text-muted">{s.description}</p>}
         </div>
       </header>
+
+      {s.guide && (
+        <Link href={s.guide.url} className="mt-10 flex items-center gap-4 rounded-xl border border-border bg-surface p-6 hover:border-primary">
+          <span aria-hidden className="grid size-12 shrink-0 place-items-center rounded-lg bg-primary-soft text-primary">
+            <Icon name="book" className="size-6" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-xl font-semibold">{s.guide.title}</span>
+            <span className="mt-1 block text-muted">
+              {s.guide.description ?? "Связный рассказ о разделе: как всё устроено и как темы связаны между собой"} · {s.guide.minutes}{" "}
+              {plural(s.guide.minutes, ["минута", "минуты", "минут"])} чтения
+            </span>
+          </span>
+          <Icon name="arrowRight" className="size-5 shrink-0 text-muted" />
+        </Link>
+      )}
 
       {s.subsections.length === 0 ? (
         <div className="mt-10">
